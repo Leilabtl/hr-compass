@@ -11,3 +11,6 @@ __pycache__/
 .coverage
 candidate_pools/
 _/
+
+# Real candidate data must never be committed
+candidate_pool.json
