@@ -15,13 +15,13 @@ Evaluating 50–500 CVs entirely with GPT would be slow and expensive (~$0.15 pe
 
 ### Decision
 Use a two-phase pipeline:
-- **Phase 1** — `SemanticMatcher` (Jaccard word overlap, zero API cost) runs on every CV and produces a pre-analysis dict with matched/missing skills, seniority, and a 6-factor score.
+- **Phase 1** — `SemanticMatcher` (TF-IDF cosine similarity, zero API cost) runs on every CV and produces a pre-analysis dict with matched/missing skills, seniority, and a 6-factor score.
 - **Phase 2** — `LLMAnalyzer` (GPT-4o-mini) receives the pre-analysis as context and focuses on qualitative judgement rather than re-counting skills.
 
 ### Consequences
-- **Pro:** Cost scales with shortlist size, not total CV count.
+- **Con:** When an API key is set, Phase 2 runs on every uploaded CV, so cost grows with the number of CVs. Sending only the best matches is planned.
 - **Pro:** Graceful degradation — if the API key is absent or quota is exhausted, Phase 1 results are still shown.
-- **Con:** Phase 1 uses Jaccard (word overlap), not neural embeddings, so synonyms are not matched. Noted as a known limitation.
+- **Con:** Phase 1 uses TF-IDF (weighted word overlap), not neural embeddings, so synonyms are not matched. Noted as a known limitation.
 
 ---
 

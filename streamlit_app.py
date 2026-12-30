@@ -535,7 +535,7 @@ with tab_job:
                 type="primary",
                 use_container_width=True,
                 disabled=_n_files == 0,
-                help="Run Phase 1 keyword pre-screening on all uploaded CVs, then Phase 2 GPT analysis on the best matches (requires API key).",
+                help="Run Phase 1 keyword pre-screening on all uploaded CVs, then Phase 2 GPT analysis on each CV (requires API key).",
             )
         else:
             st.markdown("""

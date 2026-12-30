@@ -742,7 +742,7 @@ We look forward to learning more about your experience and potential.
 
 Best regards,
 HR Team
-ELITE ATS System"""
+HR Compass"""
             
         elif group_type == 'longlist':
             subject = "Application Status Update - HR Compass"
