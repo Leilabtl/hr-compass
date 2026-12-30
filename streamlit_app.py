@@ -56,7 +56,7 @@ import json
 import zipfile
 from collections import Counter
 
-# Load .env if present (so ANTHROPIC_API_KEY can be set without the UI)
+# Load .env if present (so OPENAI_API_KEY can be set without the UI)
 try:
     from dotenv import load_dotenv
     load_dotenv()
